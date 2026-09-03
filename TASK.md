@@ -188,9 +188,6 @@ and do not "fix" a deferred one without being asked.
   the OG tags) or stay metadata-only. Related to the item above — a decision
   to show a photo raises the resolution problem from "affects link previews"
   to "affects the page itself".
-- **Yandex Metrika.** Whether to keep it on the redesigned site at all. Not
-  architecturally required; it is currently not present in the rebuild.
-
 ### Known defects, deferred by decision
 
 - **D3 — dead CSS utilities generated from prose.** Tailwind v4 scans the
@@ -256,3 +253,15 @@ and do not "fix" a deferred one without being asked.
   set to `2026-09-03T14:30:00+03:00` — the actual go-live time (see "Blocks
   go-live" above). Stays a manually maintained constant from here on, per
   the standing rule; only the value itself was unresolved.
+- **Yandex Metrika — kept, owner decision.** Counter ID `102895123` (same as
+  the legacy site, one counter for both locales) carried forward into
+  `src/data/analytics.ts` + `src/components/YandexMetrika.astro`, included
+  from `BaseLayout.astro` so it only ever renders on `/en/`/`/ru/`, never on
+  the `/` stub. Initialization is deferred past the `window` `load` event
+  (not just `async`) so the fetch of `tag.js` never competes with page
+  resources during first paint — `document.readyState === 'complete'` covers
+  the rare case where `load` already fired before the script ran.
+
+  Measured (local Lighthouse, mobile, same build with/without the snippet):
+  TBT 130ms → 330ms, Performance 54 → 48. Only the relative TBT delta is
+  trustworthy, because the local environment changes the results.
