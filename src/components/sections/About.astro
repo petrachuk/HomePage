@@ -1,7 +1,9 @@
 ---
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import { Image } from 'astro:assets';
 import SectionHeading from '@/components/primitives/SectionHeading.astro';
 import { useTranslations, type Locale } from '@/i18n/ui';
+import aboutPhoto from '@/assets/images/about-photo.jpg';
 
 export interface Props {
   locale: Locale;
@@ -14,9 +16,17 @@ const t = useTranslations(locale);
 
 <section id="about" class="py-16 lg:pt-8">
   <SectionHeading number="01" heading={t.nav.about} />
-  <div
-    class="mt-8 space-y-4 text-base text-text-secondary [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-accent/80 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-accent [&_a]:focus-visible:outline-offset-2"
-  >
-    <AboutContent />
+  <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+    <Image
+      src={aboutPhoto}
+      alt={t.about.photoAlt}
+      width={440}
+      class="w-40 flex-none self-center rounded-lg border border-border shadow-[0_12px_28px_-12px_rgba(0,0,0,0.6)] sm:w-56 sm:self-start"
+    />
+    <div
+      class="space-y-4 text-base text-text-secondary [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-accent/80 [&_a]:focus-visible:outline-2 [&_a]:focus-visible:outline-accent [&_a]:focus-visible:outline-offset-2"
+    >
+      <AboutContent />
+    </div>
   </div>
 </section>

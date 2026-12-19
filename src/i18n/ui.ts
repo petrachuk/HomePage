@@ -15,7 +15,8 @@ export const ui = {
     sidebar: {
       name: 'Alexei Petrachuk',
       role: 'Backend Developer',
-      pitch: 'Software engineer specializing in the development and design of server-side applications',
+      pitch:
+        'Software engineer specializing in the development and design of server-side applications',
       langSwitchLabel: 'Switch to Russian',
     },
     // `label` names the <nav> landmark itself and is never rendered visually.
@@ -27,6 +28,7 @@ export const ui = {
       experience: 'Experience',
       projects: 'Projects',
     },
+    about: { photoAlt: 'Alexei Petrachuk outdoors in winter' },
     experience: { present: 'Present', viewFullResume: 'View Full Résumé' },
     projects: { seeAll: 'See all projects', seeAllSuffix: 'petrachuk.dev' },
   },
@@ -41,7 +43,8 @@ export const ui = {
     sidebar: {
       name: 'Алексей Петрачук',
       role: 'Backend Developer',
-      pitch: 'Инженер-программист, специализирующийся на создании и проектировании серверных приложений',
+      pitch:
+        'Инженер-программист, специализирующийся на создании и проектировании серверных приложений',
       langSwitchLabel: 'Переключиться на английский',
     },
     nav: {
@@ -50,7 +53,11 @@ export const ui = {
       experience: 'Опыт',
       projects: 'Проекты',
     },
-    experience: { present: 'по наст. время', viewFullResume: 'Посмотреть полное резюме' },
+    about: { photoAlt: 'Алексей Петрачук на зимней прогулке' },
+    experience: {
+      present: 'по наст. время',
+      viewFullResume: 'Посмотреть полное резюме',
+    },
     projects: { seeAll: 'Все проекты', seeAllSuffix: 'petrachuk.dev' },
   },
 } as const;

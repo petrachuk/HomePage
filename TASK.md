@@ -173,21 +173,6 @@ and do not "fix" a deferred one without being asked.
   "Hosting"), and `.github/workflows/build.yml` must not acquire a delivery
   step until the owner makes the automation decision.
 
-### Content and presentation
-
-- **OG image quality.** `public/images/alex16x9.jpg` is **667x375** — above
-  the Open Graph minimum of 600x315 but well below the ideal 1200x630, so
-  link previews upscale it. Recorded in `src/data/seo.ts` as an accepted
-  trade-off shipped by owner decision; it has never been resolved as a
-  quality question. Fixing it means a higher-resolution source image, which
-  only the owner can supply. Note the other two crops are small for the same
-  reason: `alex1x1.jpg` is 500x500 and `alex4x3.jpg` is 577x433. Do not
-  regenerate or upscale any of them without being asked.
-- **Profile photos in the layout.** Whether `public/images/alex*.jpg` should
-  appear anywhere visually (the current design uses them only in JSON-LD and
-  the OG tags) or stay metadata-only. Related to the item above — a decision
-  to show a photo raises the resolution problem from "affects link previews"
-  to "affects the page itself".
 ### Known defects, deferred by decision
 
 - **D3 — dead CSS utilities generated from prose.** Tailwind v4 scans the
@@ -249,6 +234,32 @@ and do not "fix" a deferred one without being asked.
   chose not to); and add no visual hint beyond the existing brighter text —
   the color contrast against the muted paragraph is the only affordance,
   same as the legacy site.
+
+- **OG image quality** and **profile photos in the layout** (formerly under
+  "Content and presentation"). Both resolved together, owner-supplied source:
+  a winter outdoor photo (`IMG_0579.dng`), chosen over a second candidate
+  (`IMG_2599.CR3`, a dusk mountain/river shot) after a face-crop, 100%-native-
+  pixel comparison — the second was backlit and left the face soft/noisy even
+  after brightening, plus a busier background and a patterned shirt. Full
+  sensor resolution (6252×4168) was demosaiced with `rawpy`/LibRaw rather than
+  reading the DNG's embedded 1024×683 JPEG preview, with a mild unsharp mask
+  applied afterward — an unprocessed raw demosaic ships softer than an
+  in-camera JPEG, which is what "the photo looks soft" traced back to before
+  this was caught. The same face-anchored crop point was reused across all
+  four derived assets so they read as one shoot:
+  - `src/assets/images/about-photo.jpg` (1400×1672 master) — rendered on the
+    page for the first time via `astro:assets` `<Image>` in `About.astro`
+    (`w-40`/`sm:w-56` responsive, 440px intrinsic width), with localized
+    `alt` text at `about.photoAlt` in `src/i18n/ui.ts`.
+  - `public/images/alex16x9.jpg` — 1200×675 (was 667×375). Kept true 16:9
+    rather than switching to 1200×630 — that's a 1.905:1 ratio, not actually
+    16:9, despite `src/data/seo.ts` calling it the "ideal": the filename's
+    ratio wins.
+  - `public/images/alex1x1.jpg` — 1000×1000 (was 500×500).
+  - `public/images/alex4x3.jpg` — 1200×900 (was 577×433).
+
+  RAW originals are not committed (multi-MB camera files don't belong in git
+  history) — kept in `raw-photos/`, outside this repo.
 - **JSON-LD `dateModified`.** `profileDates.modified` in `src/data/seo.ts`
   set to `2026-09-03T14:30:00+03:00` — the actual go-live time (see "Blocks
   go-live" above). Stays a manually maintained constant from here on, per

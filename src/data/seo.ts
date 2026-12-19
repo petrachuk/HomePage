@@ -10,20 +10,23 @@ import { absoluteUrl } from '@/i18n/routes';
  * One static OG image for the whole site, locale-independent — never derived
  * from the current locale path.
  *
- * Accepted trade-off: 667x375 is above the Open Graph minimum of 600x315 but
- * below the ideal 1200x630, so link previews upscale it slightly. Shipped as
- * is by owner decision; do not replace or regenerate the image.
+ * Regenerated 2026-09-03 from a full-resolution RAW source (previously
+ * 667x375, upscaled from a low-quality preview). True 16:9, well above the
+ * OG minimum of 600x315 and close to the 1200x630 ideal — 630 isn't used
+ * because that ratio (1.905:1) isn't actually 16:9; 675 keeps the filename's
+ * aspect ratio honest instead of quietly drifting from it.
  */
 export const ogImage = {
   path: '/images/alex16x9.jpg',
-  width: 667,
-  height: 375,
+  width: 1200,
+  height: 675,
   type: 'image/jpeg',
 } as const;
 
 /*
  * JSON-LD Person.image — the same three crops the legacy site published, so
- * URLs already indexed keep resolving.
+ * URLs already indexed keep resolving. Regenerated 2026-09-03 alongside
+ * ogImage above, from the same source photo (see about-photo.jpg).
  */
 export const profileImages = [
   '/images/alex1x1.jpg',
