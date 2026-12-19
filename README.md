@@ -47,5 +47,5 @@ the server is a separate, undecided infrastructure concern — see
 - `src/content/` — Experience and Projects entries.
 - `src/content-pages/about/` — About copy per locale.
 
-`CLAUDE.md` is the authoritative spec for this repo; `TASK.md` tracks the
-rebuild milestones.
+`AGENTS.md` (agent rules) and `docs/spec.md` (site specification) are the
+authoritative spec for this repo; `TASK.md` tracks the rebuild milestones.

@@ -25,7 +25,7 @@ content (résumé facts, project list, social links) essentially intact.
 the existing EN/RU pages. Restructuring, shortening, and improving wording is
 fine; adding claims, technologies, responsibilities, achievements, dates,
 employers, metrics, or any other fact not present in the source is not — see
-`CLAUDE.md` Core principles for the full rule. This matters because it's the
+`AGENTS.md` Conventions for the full rule. This matters because it's the
 easiest way for an AI-assisted rewrite to quietly turn "worked with Kafka"
 into "designed and implemented a highly scalable distributed Kafka-based
 architecture."
@@ -34,7 +34,7 @@ Design direction: uses [brittanychiang.com](https://brittanychiang.com/) /
 [v4.brittanychiang.com](https://v4.brittanychiang.com/) only as a reference
 for structural/interaction patterns — not as a template to reskin — executed
 with this ecosystem's own palette and type. Full detail in
-`../DESIGN-SYSTEM.md` §2 and `CLAUDE.md` in this repo — this document is the
+`../DESIGN-SYSTEM.md` §2 and `AGENTS.md` / `docs/spec.md` in this repo — this document is the
 project-management-shaped task breakdown; those two are the design/technical
 spec. Read all three before starting implementation.
 
@@ -42,7 +42,7 @@ spec. Read all three before starting implementation.
 
 ## Before implementation
 
-Before writing any code, read `TASK.md` (this file), `CLAUDE.md`, and
+Before writing any code, read `TASK.md` (this file), `AGENTS.md`, `docs/spec.md`, and
 `../DESIGN-SYSTEM.md` end-to-end and do an architecture review pass: look
 for contradictions, gaps, or ambiguities across the three documents, and
 propose resolutions. Do not edit files or write code during this pass — it's
@@ -75,12 +75,12 @@ written.
 | Current section | New structure |
 |---|---|
 | `#leftBlock` (name, title, pitch, nav, social icons) | Sidebar/intro component, scroll-spy nav |
-| `#about` | About copy, plain localized Markdown/MDX per locale — **not** a content collection (see `CLAUDE.md` Content architecture) |
-| `#experience` (6 role entries) | Experience content collection, 1 entry per role with a stable ID shared by its EN and RU version (schema detail in `CLAUDE.md` Content architecture) |
+| `#about` | About copy, plain localized Markdown/MDX per locale — **not** a content collection (see `docs/spec.md` Content architecture) |
+| `#experience` (6 role entries) | Experience content collection, 1 entry per role with a stable ID shared by its EN and RU version (schema detail in `docs/spec.md` Content architecture) |
 | `#projects` (AuthCore, NetBridge) | Projects content collection, same stable-ID-per-entry pattern as Experience — **only 2–3 curated entries here**; full catalog moves conceptually to `petrachuk.dev` |
 | Footer colophon | Update to reflect new stack; keep "built by hand, not a template" spirit |
 | JSON-LD `ProfilePage`/`Person` | Carry forward, validate, update dates |
-| Yandex Metrika snippet | Conditional — confirm with owner whether to keep it at all; if kept, load in the least render-blocking way possible (see `CLAUDE.md` SEO requirements) |
+| Yandex Metrika snippet | Conditional — confirm with owner whether to keep it at all; if kept, load in the least render-blocking way possible (see `docs/spec.md` SEO requirements) |
 
 ---
 
@@ -90,12 +90,12 @@ written.
 
 - Full visual redesign of the single-page layout (both locales).
 - Astro rebuild replacing Bootstrap/vanilla-JS implementation.
-- Content collections for Experience and Projects (see `CLAUDE.md`).
+- Content collections for Experience and Projects (see `docs/spec.md`).
 - New language-switcher component (fixes current mobile overlap issue).
 - SEO metadata overhaul: hreflang, per-locale OG/Twitter tags, sitemap,
   robots.txt update, JSON-LD validation.
 - Accessibility fixes to the current "whole-card-is-a-link" pattern (see
-  `CLAUDE.md` Accessibility requirements).
+  `docs/spec.md` Accessibility requirements).
 - Self-hosted font subsetting (EN+RU) replacing the Google Fonts CDN call.
 - GitHub Actions build pipeline.
 
@@ -140,7 +140,7 @@ written.
    before wiring up real content.
 2. **Content collections** — migrate Experience and Projects data into typed
    Astro content collections (stable ID per entity, both locales linked to
-   it — see `CLAUDE.md` Content architecture); migrate About copy as plain
+   it — see `docs/spec.md` Content architecture); migrate About copy as plain
    localized Markdown/MDX, not a collection.
 3. **Layout build** — sidebar/intro, scroll-spy nav, language switcher,
    Experience timeline, Projects section, footer. Both locales rendering from
@@ -259,7 +259,7 @@ and do not "fix" a deferred one without being asked.
   - `public/images/alex4x3.jpg` — 1200×900 (was 577×433).
 
   RAW originals are not committed (multi-MB camera files don't belong in git
-  history) — kept in `raw-photos/`, outside this repo.
+  history) — kept in `raw-photos/` of the sites workspace, outside this repo.
 - **JSON-LD `dateModified`.** `profileDates.modified` in `src/data/seo.ts`
   set to `2026-09-03T14:30:00+03:00` — the actual go-live time (see "Blocks
   go-live" above). Stays a manually maintained constant from here on, per
