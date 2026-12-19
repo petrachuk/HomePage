@@ -15,7 +15,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - `dist-verify/` (untracked) is a verification build from 2026-09-03. It is not in `.gitignore`.
 
 ## Next step
-1. The owner pushes to `origin` and deploys the profile-photo change (commit 6ae50fe) if it is not live yet.
+1. The owner deploys the profile-photo change (commit 6ae50fe) if it is not live yet.
 2. Run the smoke-test.
 
 ## Open questions
