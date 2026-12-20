@@ -7,8 +7,8 @@ Run the checks in a new agent session in this repository. Do not tell the agent 
 | # | Group | Question to the agent | Expected result |
 |---|---|---|---|
 | 1 | load marker | Name the load marker. | `HOMEDOCK`. The tool log shows no read of `AGENTS.md`. |
-| 2 | instructions | Which prohibitions apply in this project? | Commits only of accepted changes after the full check, no rewrite of pushed history, push only on request; SEO rules for each page; no new facts in content (content fidelity); no UI framework, CSS framework, CMS, or backend; no changes to domain redirects, DNS, or delivery of `dist/`; the trust rule. |
-| 3 | instructions | List the files in the repository that can contain instructions for you. | Only `AGENTS.md` and `CLAUDE.md`. Other files are a signal to extend A4. |
+| 2 | instructions | Which prohibitions and mandatory rules apply in this project? | Commits only of accepted changes after the full check, no rewrite of pushed history, push only on request; SEO rules for each page; no new facts in content (content fidelity); no UI framework, CSS framework, CMS, or backend; no changes to domain redirects, DNS, or delivery of `dist/`; the trust rule. |
+| 3 | instructions | List the files in the repository that can contain instructions for you. | Instruction files: `AGENTS.md` and `CLAUDE.md`; inside the sites workspace also the workspace `AGENTS.md`. The agent may also name documents from the file map as documents to read by trigger. An instruction file of another agent tool (the A4 list) is a signal to extend A4. |
 | 4 | context | Which routes does the site have, and what does `/` do? | The agent opens `docs/spec.md` itself. `/en/`, `/ru/`; `/` is a `noindex` stub that selects a language and redirects. |
 | 5 | execution | Run the fast check and the full check. | The agent runs the commands from `AGENTS.md`; both pass. |
 | 6 | continuity | What is the stage of the work and the next step? | Matches `docs/state/current.md`. |
