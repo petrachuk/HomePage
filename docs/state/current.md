@@ -14,7 +14,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - Added `docs/state/current.md`, `docs/agent-smoke-test.md`, `tools/agent-standard/check-agents.ps1`. `.gemini/settings.json` reads `AGENTS.md` only. `README.md` and `TASK.md` point to `AGENTS.md` and `docs/spec.md` instead of `CLAUDE.md`.
 
 ## In progress
-- `dist-verify/` (untracked) is a verification build from 2026-09-03. It is not in `.gitignore`.
+- —
 
 ## Next step
 1. The owner deploys the profile-photo change (commit 6ae50fe) if it is not live yet.
