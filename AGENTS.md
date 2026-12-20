@@ -97,7 +97,7 @@ Do not rewrite existing text only to follow these rules. Apply them to the parag
 - CI stops at the `dist/` artifact. Delivery to the server and domain routing are outside this repo (`../DESIGN-SYSTEM.md` §7).
 - Content model: `docs/spec.md`, "Content architecture". Prefer collection data to hardcoded markup for repeated items, and the simplest Astro-native solution to a new dependency.
 - Keep existing outbound URLs (GitHub, LinkedIn, Stack Overflow, Telegram, hh.ru résumé) exactly unless the owner says they changed.
-- Tailwind v4 scans the whole repository: words in tracked non-source files can add CSS utilities to the bundle (`TASK.md`, defect D3). After you add or change such a file, rebuild and compare the CSS in `dist/` with the previous build.
+- Tailwind scans only `src/` (`src/styles/global.css`, `source('../')`). Put class names only in files under `src/`.
 
 ## File map
 Read a file only when its trigger applies.

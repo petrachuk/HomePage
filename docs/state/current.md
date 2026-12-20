@@ -22,7 +22,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 
 ## Open questions
 - Open owner decisions and deferred defects are in `TASK.md`, section "Open questions for the owner".
-- The new files `tools/agent-standard/check-agents.ps1` and `docs/agent-smoke-test.md` add two unused CSS utilities (`.absolute`, `.table`; the CSS bundle grows from 18385 to 18434 bytes) because Tailwind scans the whole repository (`TASK.md`, defect D3). The fix is an `@source not` directive in `src/styles/global.css`; the owner deferred this fix for D3.
+- Defect D3 is resolved (2026-12-20): Tailwind scans only `src/`; the CSS bundle is 17019 bytes (was 18434). See `TASK.md`.
 
 ## Checks not run
 - smoke-test pending: `docs/agent-smoke-test.md` in Claude Code and in one agent that is not from Anthropic.

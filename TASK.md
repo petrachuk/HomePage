@@ -175,21 +175,13 @@ and do not "fix" a deferred one without being asked.
 
 ### Known defects, deferred by decision
 
-- **D3 — dead CSS utilities generated from prose.** Tailwind v4 scans the
-  whole repository, so words in non-source files become real utilities in the
-  shipped bundle. Two are present: `.truncate` (47 bytes, from the word in
-  `CLAUDE.md`) and `.contents` (27 bytes, from `permissions: contents: read`
-  in `.github/workflows/build.yml`, added in M6). Neither is referenced by
-  anything in `src/`. The only fix is an `@source` directive in the CSS —
-  i.e. a build-config change — which the owner deferred. Measured, not
-  estimated: removing the workflow file takes the bundle from 17 739 to
-  17 712 bytes.
-
-  Practical consequence for anyone editing this repo: the wording of these
-  very documents can change the shipped CSS. Writing this section originally
-  added a third utility, from an ordinary English verb in the deploy bullet
-  above, and the sentence was rephrased to remove it. Rebuild and compare
-  `dist/` after editing any tracked Markdown file.
+- **D3 — dead CSS utilities generated from prose.** Resolved 2026-12-20 at
+  the owner's request: `src/styles/global.css` imports Tailwind with
+  `source('../')`, so only `src/` is scanned. The bundle went from 18 434 to
+  17 019 bytes; the removed rules (`.block`, `.contents`, `.inline`,
+  `.shrink`, `.truncate`, `.filter`, `.absolute`, `.table` and the `--tw-*`
+  properties of `.filter`) are not used by any class in the built HTML.
+  Documents outside `src/` no longer change the shipped CSS.
 
 ### Not a defect (recorded so it is not re-investigated)
 
