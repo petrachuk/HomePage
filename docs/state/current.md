@@ -17,7 +17,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
-1. The owner deploys the profile-photo change (commit 6ae50fe) if it is not live yet.
+1. The owner deploys the D3 fix (commit 41c4690): the CSS bundle is smaller, the pages look the same. The profile photo (commit 6ae50fe) is live (checked 2026-12-20).
 2. Run the smoke-test.
 
 ## Open questions
