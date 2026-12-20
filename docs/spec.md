@@ -188,10 +188,9 @@ Each entry: title, description, tag pills, link icon to the GitHub repo.
   reciprocal locale alternates. `robots.txt` updated to match the new route
   structure: the old `Disallow` entries are dropped — they only made sense for
   the legacy JS-redirect root, and the new `/` stub carries its own `noindex`.
-- Yandex Metrika: confirm with the owner whether to keep it at all on the
-  redesigned site (not architecturally required). If kept, carry forward the
-  existing counter ID and load it in the least render-blocking way possible
-  — it must never be allowed to delay first paint.
+- Yandex Metrika: kept, with the existing counter ID (`src/data/analytics.ts`),
+  loaded after first paint (`src/components/YandexMetrika.astro`, commit
+  `4effd5f`). It must never be allowed to delay first paint.
 
 ## Accessibility requirements
 
