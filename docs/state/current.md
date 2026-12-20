@@ -1,7 +1,7 @@
 # Current state
 
-Based on commit: 6ae50fe
-Updated: 2026-12-19
+Based on commit: 81d0127
+Updated: 2026-12-20
 
 ## Stage
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
@@ -18,11 +18,11 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 
 ## Next step
 1. The owner deploys the D3 fix (commit 41c4690): the CSS bundle is smaller, the pages look the same. The profile photo (commit 6ae50fe) is live (checked 2026-12-20).
-2. Run the smoke-test.
+2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, run check 4 and repeat checks 2 and 3.
 
 ## Open questions
 - Open owner decisions and deferred defects are in `TASK.md`, section "Open questions for the owner".
 - Defect D3 is resolved (2026-12-20): Tailwind scans only `src/`; the CSS bundle is 17019 bytes (was 18434). See `TASK.md`.
 
 ## Checks not run
-- smoke-test pending: `docs/agent-smoke-test.md` in Claude Code and in one agent that is not from Anthropic.
+- smoke-test pending: `docs/agent-smoke-test.md` in one agent that is not from Anthropic. In Claude Code (2026-12-20): checks 1, 5, 6 pass; checks 2 and 3 are partial; check 4 was not asked. Details: the results table in `docs/agent-smoke-test.md`.
