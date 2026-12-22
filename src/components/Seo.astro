@@ -7,8 +7,9 @@
  * Every URL resolves through src/i18n/routes.ts, so canonical, hreflang,
  * og:url, JSON-LD `url` and the sitemap cannot drift apart.
  */
+import { getCollection } from 'astro:content';
 import { useTranslations, type Locale } from '@/i18n/ui';
-import { localePaths, absoluteUrl } from '@/i18n/routes';
+import { localePaths, absoluteUrl, siteOrigin } from '@/i18n/routes';
 import { ogImage, profileImages, profileDates } from '@/data/seo';
 import { social } from '@/data/links';
 
@@ -37,34 +38,99 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', ru: 'ru_RU' };
 const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
 
 /*
- * ProfilePage carries the page-level facts; Person carries identity and areas
- * of knowledge. No jobTitle/worksFor/hasOccupation: "AI Engineer" is a
- * specialization, not the title of the current job.
+ * JSON-LD graph: WebSite, ProfilePage, Person, and the projects with a public
+ * link. The job and the projects come from the content collections, so the
+ * markup cannot differ from the visible text.
+ *
+ * `jobTitle` is the title of the current job from the Experience section.
+ * "AI Engineer" is a specialization, so it must not be a `jobTitle`.
  */
+const websiteId = absoluteUrl('/#website');
+const personId = absoluteUrl('/#person');
+const pageId = `${canonical}#page`;
+
+const currentJob = (await getCollection('experience')).find(
+  ({ data }) => data.locale === locale && data.dateEnd === null,
+)?.data;
+
+/*
+ * A product site is a plain CreativeWork here. The full SoftwareApplication
+ * markup is on the product site itself: search engines require an offer and a
+ * rating for this type, and this page shows neither.
+ */
+const projects = (await getCollection('projects'))
+  .filter(({ data }) => data.locale === locale && (data.repoUrl || data.siteUrl))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ data, body }) => ({
+    '@type': data.repoUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+    name: data.title,
+    description: body?.replace(/\s+/g, ' ').trim(),
+    url: data.repoUrl ?? data.siteUrl,
+    ...(data.repoUrl && { codeRepository: data.repoUrl }),
+    keywords: data.tags,
+    creator: { '@id': personId },
+  }));
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  url: canonical,
-  inLanguage: locale,
-  dateCreated: profileDates.created,
-  dateModified: profileDates.modified,
-  mainEntity: {
-    '@type': 'Person',
-    name: t.sidebar.name,
-    description: t.sidebar.pitch,
-    image: profileImages,
-    // Derived from the one social-links source of truth, never retyped.
-    sameAs: social.map((link) => link.url),
-    knowsAbout: [
-      'AI agents',
-      'Large language models',
-      'Machine learning',
-      'C#',
-      '.NET',
-      'Software architecture',
-      'Team leadership',
-    ],
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: absoluteUrl('/'),
+      name: t.sidebar.name,
+      alternateName: [useTranslations(otherLocale).sidebar.name, new URL(siteOrigin).host],
+      inLanguage: Object.keys(localePaths),
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': pageId,
+      url: canonical,
+      name: t.meta.title,
+      description: t.meta.description,
+      inLanguage: locale,
+      isPartOf: { '@id': websiteId },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: ogImageUrl,
+        width: ogImage.width,
+        height: ogImage.height,
+      },
+      dateCreated: profileDates.created,
+      dateModified: profileDates.modified,
+      mainEntity: { '@id': personId },
+      mentions: projects,
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: t.sidebar.name,
+      alternateName: useTranslations(otherLocale).sidebar.name,
+      url: canonical,
+      description: t.sidebar.pitch,
+      image: profileImages,
+      ...(currentJob && {
+        jobTitle: currentJob.title,
+        worksFor: {
+          '@type': 'Organization',
+          name: currentJob.organization.name,
+          url: currentJob.organization.url,
+        },
+      }),
+      // Derived from the one social-links source of truth, never retyped.
+      sameAs: social.map((link) => link.url),
+      knowsAbout: [
+        'AI agents',
+        'Large language models',
+        'Machine learning',
+        'C#',
+        '.NET',
+        'Software architecture',
+        'Team leadership',
+      ],
+    },
+  ],
 };
 ---
 
@@ -95,4 +161,8 @@ const jsonLd = {
 
 <link rel="icon" href="/favicon.ico" sizes="any" />
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')}
+/>

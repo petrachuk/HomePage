@@ -208,10 +208,12 @@ locales have the same meaning. Keep the
 - Open Graph + Twitter Card tags per locale, using **one static image**
   (`public/images/alex1x1.jpg`/`alex4x3.jpg`/`alex16x9.jpg` or a refreshed
   equivalent) — no dynamic/per-page OG image generation for v1.
-- JSON-LD: carry forward and validate the existing `ProfilePage`/`Person`
-  schema (see the legacy `en/index.html` bottom `<script type="application/ld+json">`)
-  — update `sameAs`, `image`, and dates as needed; validate with a
-  structured-data testing tool before shipping.
+- JSON-LD: one `@graph` with `WebSite`, `ProfilePage`, `Person`, and the
+  projects that have a public link (`src/components/Seo.astro`). `jobTitle` and
+  `worksFor` are the current job from the Experience section. The job and the
+  projects come from the content collections. The email address is not in the
+  markup, because the page encodes it against collectors. After a change,
+  validate the markup with a structured-data testing tool.
 - Sitemap via `@astrojs/sitemap` (emits `sitemap-index.xml` +
   `sitemap-0.xml`, not `sitemap.xml`), listing exactly `/en/` and `/ru/` with
   reciprocal locale alternates. `robots.txt` updated to match the new route
