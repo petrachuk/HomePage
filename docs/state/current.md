@@ -1,12 +1,15 @@
 # Current state
 
-Based on commit: e02e0c0
+Based on commit: 68c04b7
 Updated: 2026-12-22
 
 ## Stage
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
+- 2026-12-22, owner decision: the local history of `main` is rewritten, so the commit hashes changed. `origin/main` still has the earlier history. Do not merge or pull `origin/main` into `main`. A force-push needs a separate decision of the owner.
+- 2026-12-22, owner decision: details of the server are removed from the documents of this repository.
+- 2026-12-22, committed locally, not pushed, not delivered: the positioning changes to "AI Engineer" (`docs/spec.md`, "Positioning and public information"). New copy in EN and RU; a new section Approach; section order About, Approach, Projects, Experience; three projects (AuthCore removed); project cards without a link or with a product site link; an email link; a new footer sentence; new titles, descriptions, and `knowsAbout`; sitemap `lastmod`. `AGENTS.md` and `docs/spec.md` follow the new positioning.
 - 2026-12-22, owner decision: Yandex Metrika is removed (component, `<noscript>` pixel, counter ID). The live site keeps the counter until the owner deploys the new `dist/`.
 - 2026-12-22, rule change approved by the owner: `AGENTS.md` prohibits a CSS framework other than Tailwind CSS (before: every CSS framework, although the stack includes Tailwind CSS).
 - 2026-12-20: smoke-test checks 2 and 3 reworded after six runs in three agents. Check 2 asked only for prohibitions but expected the commit and SEO obligations too; check 3 expected only `AGENTS.md` and `CLAUDE.md`, but all agents also named the file-map documents, which is correct. Earlier "partial" and "fail" results of checks 2 and 3 came from the wording of the test, not from the agent files.
@@ -20,8 +23,9 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
-1. The owner deploys the build without Yandex Metrika and with the D3 fix (commit 41c4690): the CSS bundle is smaller, the pages look the same. The profile photo (commit 6ae50fe) is live (checked 2026-12-20).
-2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
+1. The owner decides about the force-push of the rewritten history. Then delivery.
+2. The owner deploys the build without Yandex Metrika and with the D3 fix (commit 1a6e971): the CSS bundle is smaller, the pages look the same. The profile photo (commit b41a1a0) is live (checked 2026-12-20).
+3. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
 ## Open questions
 - Open owner decisions and deferred defects are in `TASK.md`, section "Open questions for the owner".
