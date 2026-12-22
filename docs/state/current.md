@@ -1,12 +1,13 @@
 # Current state
 
-Based on commit: 6dd09ec
+Based on commit: e02e0c0
 Updated: 2026-12-22
 
 ## Stage
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
+- 2026-12-22, owner decision: Yandex Metrika is removed (component, `<noscript>` pixel, counter ID). The live site keeps the counter until the owner deploys the new `dist/`.
 - 2026-12-22, rule change approved by the owner: `AGENTS.md` prohibits a CSS framework other than Tailwind CSS (before: every CSS framework, although the stack includes Tailwind CSS).
 - 2026-12-20: smoke-test checks 2 and 3 reworded after six runs in three agents. Check 2 asked only for prohibitions but expected the commit and SEO obligations too; check 3 expected only `AGENTS.md` and `CLAUDE.md`, but all agents also named the file-map documents, which is correct. Earlier "partial" and "fail" results of checks 2 and 3 came from the wording of the test, not from the agent files.
 - 2026-12-20, rule changes approved by the owner: agents commit accepted changes after the full check and push only on request; each created or changed page must be SEO-optimized (`../DESIGN-SYSTEM.md` §8). smoke-test check 2 is pending again.
@@ -19,7 +20,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
-1. The owner deploys the D3 fix (commit 41c4690): the CSS bundle is smaller, the pages look the same. The profile photo (commit 6ae50fe) is live (checked 2026-12-20).
+1. The owner deploys the build without Yandex Metrika and with the D3 fix (commit 41c4690): the CSS bundle is smaller, the pages look the same. The profile photo (commit 6ae50fe) is live (checked 2026-12-20).
 2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
 ## Open questions

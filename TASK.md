@@ -80,7 +80,7 @@ written.
 | `#projects` (AuthCore, NetBridge) | Projects content collection, same stable-ID-per-entry pattern as Experience — **only 2–3 curated entries here**; full catalog moves conceptually to `petrachuk.dev` |
 | Footer colophon | Update to reflect new stack; keep "built by hand, not a template" spirit |
 | JSON-LD `ProfilePage`/`Person` | Carry forward, validate, update dates |
-| Yandex Metrika snippet | Conditional — confirm with owner whether to keep it at all; if kept, load in the least render-blocking way possible (see `docs/spec.md` SEO requirements) |
+| Yandex Metrika snippet | Removed on 2026-12-22, see "Yandex Metrika" below. Before: conditional — confirm with owner whether to keep it at all; if kept, load in the least render-blocking way possible (see `docs/spec.md` SEO requirements) |
 
 ---
 
@@ -256,7 +256,9 @@ and do not "fix" a deferred one without being asked.
   set to `2026-09-03T14:30:00+03:00` — the actual go-live time (see "Blocks
   go-live" above). Stays a manually maintained constant from here on, per
   the standing rule; only the value itself was unresolved.
-- **Yandex Metrika — kept, owner decision.** Counter ID `102895123` (same as
+- **Yandex Metrika — removed on 2026-12-22, owner decision**
+  (`../DESIGN-SYSTEM.md` §8.1). The text below is the history of the earlier
+  decision to keep it. Counter ID `102895123` (same as
   the legacy site, one counter for both locales) carried forward into
   `src/data/analytics.ts` + `src/components/YandexMetrika.astro`, included
   from `BaseLayout.astro` so it only ever renders on `/en/`/`/ru/`, never on
