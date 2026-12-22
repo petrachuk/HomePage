@@ -84,7 +84,7 @@ Do not rewrite existing text only to follow these rules. Apply them to the parag
 
 ## Conventions
 - Before you change the design, styles, fonts, shared components, stack, SEO, or accessibility, read `../DESIGN-SYSTEM.md` (outside the repo, in the workspace repository; if unavailable, ask the owner, do not guess). If they disagree, this file wins for this site.
-- Content fidelity: edits may restructure, shorten, or improve the wording of existing copy, without new facts (see "Critical rules"). If copy reads as underwhelming, flag it for the owner; do not embellish it. The source is the current content in `src/` and facts that the owner confirms. The legacy site (commit `17a6a25`) is history.
+- Content fidelity: edits may restructure, shorten, or improve the wording of existing copy, without new facts (see "Critical rules"). If copy reads as underwhelming, flag it for the owner; do not embellish it. The source is the current content in `src/` and facts that the owner confirms. The legacy site (commit `944df32`) is history.
 - Positioning: `docs/spec.md`, "Positioning and public information".
 - Core principles:
   1. Content-first: the design must not bury résumé facts (dates, titles, org names) behind decoration.

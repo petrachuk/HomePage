@@ -1,6 +1,6 @@
 # Current state
 
-Based on commit: 68c04b7
+Based on commit: e9343e5
 Updated: 2026-12-22
 
 ## Stage
@@ -24,7 +24,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 
 ## Next step
 1. The owner decides about the force-push of the rewritten history. Then delivery.
-2. The owner deploys the build without Yandex Metrika and with the D3 fix (commit 1a6e971): the CSS bundle is smaller, the pages look the same. The profile photo (commit b41a1a0) is live (checked 2026-12-20).
+2. The owner deploys the build without Yandex Metrika and with the D3 fix (commit f89a8fc): the CSS bundle is smaller, the pages look the same. The profile photo (commit 974ab70) is live (checked 2026-12-20).
 3. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
 ## Open questions

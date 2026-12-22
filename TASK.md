@@ -19,7 +19,7 @@ design background. It worked and its information architecture was sound, but
 it looked dated and was never SEO/perf-tuned beyond the basics. Those files
 were deleted from the working tree once the rebuild replaced them; they remain
 the content baseline of record in git history, last present in commit
-`17a6a25` (`git show 17a6a25:en/index.html`). This task
+`944df32` (`git show 944df32:en/index.html`). This task
 replaces the visual design and technical implementation while keeping the
 content (résumé facts, project list, social links) essentially intact.
 

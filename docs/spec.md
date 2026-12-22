@@ -15,7 +15,7 @@ carry over, execution does not.
 `css/site.css`, `js/script.js`, and the old root
 `index.html`/`robots.txt`/`sitemap.xml`) were deleted from the working tree
 once the rebuild replaced them. They are history, last present in commit
-`17a6a25`, and not a source of content. The source is the current content in
+`944df32`, and not a source of content. The source is the current content in
 `src/` and facts that the owner confirms.
 
 **Read `../DESIGN-SYSTEM.md` first.** (outside the repo, in the workspace repository; if unavailable, ask the owner, do not guess.) It defines the shared visual language,
