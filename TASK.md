@@ -1,5 +1,7 @@
 # Task
 
+2026-12-22: the positioning and content rules are in `docs/spec.md`; they replace the content statements of this file.
+
 Redesign and rebuild the personal homepage/portfolio of Alex Petrachuk.
 
 Domains:
@@ -17,7 +19,7 @@ design background. It worked and its information architecture was sound, but
 it looked dated and was never SEO/perf-tuned beyond the basics. Those files
 were deleted from the working tree once the rebuild replaced them; they remain
 the content baseline of record in git history, last present in commit
-`3dbb304` (`git show 3dbb304:en/index.html`). This task
+`17a6a25` (`git show 17a6a25:en/index.html`). This task
 replaces the visual design and technical implementation while keeping the
 content (résumé facts, project list, social links) essentially intact.
 
@@ -56,7 +58,7 @@ actually got built.
 ## Primary goals
 
 1. Modern, credible-looking personal site that reflects a senior
-   backend/infra engineer's standards.
+   engineer's standards.
 2. Full EN/RU bilingual parity, SEO-optimized for both languages.
 3. Fast, accessible, static — no framework runtime cost.
 4. Content stays data-driven and easy for the owner (non-frontend-expert) to
@@ -66,6 +68,8 @@ actually got built.
 ---
 
 ## Content migration map
+
+History: the migration is done. The current content rules are in `docs/spec.md`.
 
 Source of truth for content: the legacy `en/index.html` and `ru/index.html`,
 now in git history (see Context above).
@@ -168,10 +172,12 @@ and do not "fix" a deferred one without being asked.
 
 ### Blocks go-live
 
-- **Deploy mechanics: delivery is manual.** The site went live 2026-09-03. CI
-  stops at the `dist/` artifact by design (see `../DESIGN-SYSTEM.md` §7
-  "Hosting"), and `.github/workflows/build.yml` must not acquire a delivery
-  step until the owner makes the automation decision.
+- **Deploy mechanics: delivery is manual.** The site went live 2026-09-03. The
+  owner copies the contents of `dist/` to the server. He has said that this will
+  be automated later. CI stops at the `dist/` artifact by design, and
+  `.github/workflows/build.yml` must not acquire a delivery step until that
+  decision is made. The server configuration is not described in this public
+  repository.
 
 ### Known defects, deferred by decision
 
