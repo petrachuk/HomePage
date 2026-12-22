@@ -2,7 +2,8 @@
 // content collections. The Astro Content Layer build only validates each
 // entry's own shape against its Zod schema — it does not notice a silently
 // missing EN or RU counterpart, or a value that should be identical across
-// locales (a shared date range, org URL, repo URL, tag list) drifting apart.
+// locales (a shared date range, org URL, repo URL, tag list, project order)
+// drifting apart, or a product site link that only one locale has.
 // This script closes that gap. Run via `npm run check`.
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -21,7 +22,9 @@ const COLLECTIONS = [
   {
     name: 'projects',
     dir: join(rootDir, 'src/content/projects'),
-    invariantFields: ['repoUrl', 'tags'],
+    invariantFields: ['repoUrl', 'tags', 'order'],
+    // The value differs by locale, so only the presence must match.
+    pairedFields: ['siteUrl'],
   },
 ];
 
@@ -35,8 +38,9 @@ function valuesEqual(a, b) {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-function validateCollection({ name, dir, invariantFields }) {
+function validateCollection({ name, dir, invariantFields, pairedFields = [] }) {
   const errors = [];
+  const orders = new Map();
   const entityFolders = readdirSync(dir).filter((entry) => statSync(join(dir, entry)).isDirectory());
 
   for (const entity of entityFolders) {
@@ -63,6 +67,22 @@ function validateCollection({ name, dir, invariantFields }) {
         errors.push(
           `[${name}/${entity}/${file}] frontmatter locale is "${data.locale}", expected "${expectedLocale}"`,
         );
+      }
+    }
+
+    if (invariantFields.includes('order')) {
+      const { order } = parsed.en;
+      if (orders.has(order)) {
+        errors.push(`[${name}/${entity}] order ${order} is already used by ${orders.get(order)}`);
+      }
+      orders.set(order, entity);
+    }
+
+    for (const field of pairedFields) {
+      const inEn = getByPath(parsed.en, field) !== undefined;
+      const inRu = getByPath(parsed.ru, field) !== undefined;
+      if (inEn !== inRu) {
+        errors.push(`[${name}/${entity}] field "${field}" must be in both locales or in neither`);
       }
     }
 

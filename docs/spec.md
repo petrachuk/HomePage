@@ -6,23 +6,41 @@ This document is the product and page specification of petrachuk.com / petrachuk
 
 petrachuk.com / petrachuk.ru
 
-Personal homepage and portfolio of Alex Petrachuk, a backend/infrastructure
-engineer. This is a from-scratch visual and technical redesign of the
+Personal homepage and portfolio of Alex Petrachuk, an AI Engineer with a
+background as a Senior .NET Developer and Team Lead. This is a from-scratch visual and technical redesign of the
 existing site (Bootstrap-based) — content and information architecture largely
 carry over, execution does not.
 
 **Where the legacy site went.** Its files (`en/index.html`, `ru/index.html`,
 `css/site.css`, `js/script.js`, and the old root
 `index.html`/`robots.txt`/`sitemap.xml`) were deleted from the working tree
-once the rebuild replaced them. They remain the content baseline of record and
-live in git history — last present in commit `3dbb304`. Read one with
-`git show 3dbb304:en/index.html` whenever a migration question needs the
-original wording. Every reference to them below means that, not a file on
-disk.
+once the rebuild replaced them. They are history, last present in commit
+`17a6a25`, and not a source of content. The source is the current content in
+`src/` and facts that the owner confirms.
 
 **Read `../DESIGN-SYSTEM.md` first.** (outside the repo, in the workspace repository; if unavailable, ask the owner, do not guess.) It defines the shared visual language,
 type, color, motion, and component conventions across the whole Petrachuk web
 ecosystem. This file only covers what's specific to this site.
+
+## Positioning and public information
+
+Owner decisions of 2026-12-22. They replace the earlier role "Backend Developer".
+
+- The site is the main public source of information about the owner. The main
+  role on the site is "AI Engineer" in both locales.
+- The experience as a Senior .NET Developer and Team Lead supports this role.
+  Do not present it as a closed chapter.
+- The evidence for the role is the owner's own projects and his practical work
+  with AI agents, LLMs, and machine learning. Do not call him an AI
+  researcher, an ML scientist, or a specialist in training foundation models.
+- "AI Engineer" is a specialization, not the title of the current job. Do not
+  write it as `jobTitle` in JSON-LD.
+- Private projects appear under a neutral title, without a link.
+- What must not be published: `../DESIGN-SYSTEM.md` §5.2 (outside the repo, in the
+  workspace repository; if unavailable, ask the owner, do not guess).
+- Authorship: the site and the projects are developed with AI agents. The owner
+  sets the task, the architecture, and the acceptance criteria, and is
+  responsible for the result. Do not write "coded by hand".
 
 ## Design inspiration
 
@@ -42,10 +60,11 @@ boundary between "borrow the pattern" and "don't clone the site."
 
 Primary jobs the site must do:
 
-1. Establish credibility fast (role, seniority, domain: backend/infra,
-   banking/fintech systems at scale).
+1. Establish credibility fast (AI Engineer; 20+ years in software development,
+   mostly for banks and financial companies; team leadership).
 2. Make the career history scannable (Experience timeline).
-3. Show a couple of side projects with enough detail to prove hands-on skill.
+3. Show own projects with enough detail to prove hands-on AI and engineering
+   skill.
 4. Make it trivially easy to reach out or move to a profile (GitHub,
    LinkedIn, Telegram, Stack Overflow, résumé/CV, email).
 5. Route deeper technical browsing to `petrachuk.dev`.
@@ -104,11 +123,11 @@ order:
 
 #### Intro / sidebar (fixed on desktop, top block on mobile)
 
-- Name, role line ("Backend Developer" / equivalent RU), one-sentence pitch
-  (reuse/tighten the existing meta description copy).
-- In-page nav: About, Experience, Projects — scroll-spy active state.
-- Social icon row: GitHub, Stack Overflow, LinkedIn, Telegram (URLs carried
-  over from the legacy `en/index.html`; they now live in `src/data/links.ts`).
+- Name, role line ("AI Engineer" in both locales), a short pitch.
+- In-page nav: About, Approach, Projects, Experience — scroll-spy active state.
+- Social icon row: GitHub, Stack Overflow, LinkedIn, Telegram, email (URLs and
+  the address are in `src/data/links.ts`). The HTML contains the email address
+  only as character references, as on petrachuk.dev.
 - Language switcher: pill toggle, not the current floating box that overlaps
   content on mobile. Preserve current section on switch where feasible.
 
@@ -120,10 +139,9 @@ order:
   **not** a content collection. About is one-off page copy, not a repeating
   entity; collections are reserved for Experience and Projects (see Content
   architecture).
-- 3–4 short paragraphs, migrated from current content: backend focus
-  (high-load server systems), current role (Head of IT in Risk Management at
-  Russian Standard Bank), breadth of teams worked with, one personal-touch
-  closing line.
+- 3–4 short paragraphs: who the owner is and his background, the current focus
+  on AI, how the experience in banks helps in it, one personal-touch closing
+  line.
 - Keep the personal-touch detail (the current "battle royale games" aside
   with its custom cursor easter egg) as an optional small personality
   moment — nice-to-have, not required if it doesn't fit the new visual
@@ -131,41 +149,52 @@ order:
 
 ---
 
-#### Experience
+#### Approach
 
-Data-driven timeline (content collection entry per role), each with:
-
-- Date range
-- Title · Organization (linked, external)
-- Description (1–3 sentences is the typical case, not a hard cap — a role
-  with more to say, e.g. SberTech's two distinct achievements, keeps its
-  full original text rather than being trimmed to fit; content fidelity
-  wins over brevity)
-- Tech/tool tag pills
-
-Migrate all existing roles as-is (Russian Standard Bank, SberTech,
-TRANSKAPITALBANK, Russian Standard Credit Bureau, Direct Group, iMoneyBank —
-see the legacy `en/index.html` for full text/dates/tags per role; the
-migrated entries live in `src/content/experience/`). Keep the
-"View full résumé" outbound link (currently hh.ru) at the end of the section.
+- Section `approach`, heading "How I work with AI" / "Как я работаю с AI". Plain
+  localized Markdown per locale, not a collection.
+- Four short items: what the owner decides, what the agents do, which checks are
+  mandatory, who is responsible. Its purpose is to state the authorship and the
+  engineering practice. Do not turn it into an advertisement of one product.
 
 ---
 
 #### Projects
 
-Curated highlights only — **2–3 entries max**, not a full catalog (the full
-catalog lives on `petrachuk.dev`, see `../DESIGN-SYSTEM.md` §6). Migrate
-AuthCore and NetBridge from the current content. End the section with a
+Curated highlights only — **2–3 entries max**, not a full catalog (the catalog
+of public projects lives on `petrachuk.dev`, see `../DESIGN-SYSTEM.md` §6).
+Entries, in the order of the page: the financial data research platform,
+Sipora, NetBridge. End the section with a
 "See all projects → petrachuk.dev" link.
 
-Each entry: title, description, tag pills, link icon to the GitHub repo.
+Each entry: title, description, tag pills, and a link to the repository or to
+the product site. An entry of a private project has no link and no link icon.
+
+---
+
+#### Experience
+
+Experience stands after Projects, because the projects are the evidence for the
+main role.
+
+Data-driven timeline (content collection entry per role), each with:
+
+- Date range
+- Title · Organization (linked, external)
+- Description (1–3 sentences is the typical case, not a hard cap), without
+  names of internal systems
+- Tech/tool tag pills
+
+The six roles from 2011 are in `src/content/experience/`. The titles in the two
+locales have the same meaning. Keep the
+"View full résumé" outbound link (currently hh.ru) at the end of the section.
 
 ---
 
 #### Footer
 
-- Colophon line (tools/fonts used — update to reflect the new stack once
-  built; don't leave stale "Built with Bootstrap" copy).
+- Colophon line: the stack, the help of Claude Code, and the responsibility of
+  the owner.
 - Keep social links reachable here too (or rely on the sidebar row — avoid
   duplicating the exact same block twice on one page).
 
@@ -232,7 +261,7 @@ per locale, no schema, no collection.
 
   ```text
   src/content/projects/
-      authcore/
+      sipora/
           en.md
           ru.md
       netbridge/

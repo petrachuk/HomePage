@@ -3,6 +3,7 @@ import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Sidebar from '@/components/layout/Sidebar.astro';
 import About from '@/components/sections/About.astro';
+import Approach from '@/components/sections/Approach.astro';
 import Experience from '@/components/sections/Experience.astro';
 import Projects from '@/components/sections/Projects.astro';
 import Footer from '@/components/layout/Footer.astro';
@@ -11,9 +12,10 @@ import type { Locale } from '@/i18n/ui';
 export interface Props {
   locale: Locale;
   AboutContent: AstroComponentFactory;
+  ApproachContent: AstroComponentFactory;
 }
 
-const { locale, AboutContent } = Astro.props;
+const { locale, AboutContent, ApproachContent } = Astro.props;
 ---
 
 <BaseLayout locale={locale}>
@@ -21,7 +23,8 @@ const { locale, AboutContent } = Astro.props;
     <Sidebar locale={locale} />
   </Fragment>
   <About locale={locale} AboutContent={AboutContent} />
-  <Experience locale={locale} />
+  <Approach locale={locale} ApproachContent={ApproachContent} />
   <Projects locale={locale} />
+  <Experience locale={locale} />
   <Footer locale={locale} />
 </BaseLayout>

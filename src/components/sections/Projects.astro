@@ -13,7 +13,9 @@ export interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-const entries = (await getCollection('projects')).filter((entry) => entry.data.locale === locale);
+const entries = (await getCollection('projects'))
+  .filter((entry) => entry.data.locale === locale)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="projects" class="py-16">

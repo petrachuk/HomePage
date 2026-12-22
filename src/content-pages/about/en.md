@@ -1,7 +1,7 @@
-I'm a backend developer passionate about building high-load server applications that combine robust architecture, performance, and scalability. I enjoy working on systems designed for stability and efficiency under extreme load—solutions capable of handling millions of requests with minimal latency.
+I'm a software engineer. For more than 20 years I've built software, mostly for banks and financial companies. I started as a developer and went on to lead teams.
 
-Currently, I'm Head of the Data Integration Center at [Russian Standard Bank](https://www.rsb.ru/), where I build and maintain core integrations that support decision-making and risk assessment. I'm also involved in designing and optimizing backend infrastructure to meet best practices in performance, security, and reliability.
+My main focus now is AI. In my own projects I work with AI agents and apply LLMs and machine learning models.
 
-I've built backend solutions across a wide range of teams — from [large enterprises](https://sbertech.ru/) and startups to small groups focused on digital products.
+Banking experience helps here. A model can be wrong, but the system still has to behave predictably. So I decide where AI is useful and where plain code is enough, limit what it can access, and check the results.
 
-In my free time, I enjoy running, cycling, reading technical books, or honing my survival skills in <span class="cursor-easter-egg">battle royale games</span>.
+Outside work I run, cycle, read technical books, and hone my survival skills in <span class="cursor-easter-egg">battle royale games</span>.

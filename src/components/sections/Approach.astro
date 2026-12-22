@@ -1,0 +1,22 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import SectionHeading from '@/components/primitives/SectionHeading.astro';
+import { useTranslations, type Locale } from '@/i18n/ui';
+
+export interface Props {
+  locale: Locale;
+  ApproachContent: AstroComponentFactory;
+}
+
+const { locale, ApproachContent } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<section id="approach" class="py-16">
+  <SectionHeading number="02" heading={t.approach.heading} />
+  <div
+    class="[&>ol]:mt-8 [&>ol]:list-decimal [&>ol]:space-y-3 [&>ol]:pl-6 [&>ol]:text-base [&>ol]:text-text-secondary [&>ol]:marker:font-mono [&>ol]:marker:text-sm [&>ol]:marker:text-accent"
+  >
+    <ApproachContent />
+  </div>
+</section>

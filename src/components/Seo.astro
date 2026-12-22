@@ -37,9 +37,9 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', ru: 'ru_RU' };
 const otherLocale: Locale = locale === 'en' ? 'ru' : 'en';
 
 /*
- * ProfilePage carries the page-level facts; Person carries identity only.
- * No jobTitle/worksFor/hasOccupation: the EN About and EN Experience job
- * titles disagree in the source content and that discrepancy is unresolved.
+ * ProfilePage carries the page-level facts; Person carries identity and areas
+ * of knowledge. No jobTitle/worksFor/hasOccupation: "AI Engineer" is a
+ * specialization, not the title of the current job.
  */
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -55,6 +55,15 @@ const jsonLd = {
     image: profileImages,
     // Derived from the one social-links source of truth, never retyped.
     sameAs: social.map((link) => link.url),
+    knowsAbout: [
+      'AI agents',
+      'Large language models',
+      'Machine learning',
+      'C#',
+      '.NET',
+      'Software architecture',
+      'Team leadership',
+    ],
   },
 };
 ---

@@ -4,7 +4,7 @@
  * Route/URL facts deliberately are NOT redefined here — they come from
  * src/i18n/routes.ts, which is the single source of truth for locale paths.
  */
-import { absoluteUrl } from '@/i18n/routes';
+import { absoluteUrl } from '../i18n/routes';
 
 /*
  * One static OG image for the whole site, locale-independent — never derived
@@ -45,14 +45,12 @@ export const profileDates = {
   created: '2025-06-20T10:01:00+03:00',
 
   /*
-   * Set by hand on the date the redesigned site actually went live
-   * (confirmed working at https://petrachuk.com/ru/
-   * — not a build or deploy timestamp).
+   * The date of the content change, not a build or deploy timestamp. Also the
+   * sitemap `lastmod` of both pages (astro.config.mjs).
    *
-   * Stays a manually maintained constant from here on. Never `new Date()`, a
-   * build timestamp, or a filesystem mtime: a rebuild with no content change
-   * must not move it. Update it only when the profile/page content
-   * materially changes.
+   * A manually maintained constant. Never `new Date()`, a build timestamp, or
+   * a filesystem mtime: a rebuild with no content change must not move it.
+   * Update it only when the profile/page content materially changes.
    */
-  modified: '2026-09-03T14:30:00+03:00',
+  modified: '2026-12-22T23:00:00+03:00',
 } as const;

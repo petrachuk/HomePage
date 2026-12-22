@@ -42,10 +42,12 @@ the server is a separate, undecided infrastructure concern — see
 - `src/i18n/routes.ts` — the single source of locale URLs. Canonical,
   hreflang, `og:url`, the sitemap and the language switcher all resolve
   through it.
-- `src/data/links.ts` — the single source of social/outbound URLs.
+- `src/data/links.ts` — the single source of social/outbound URLs and the
+  contact email address.
 - `src/components/Seo.astro` — the entire `<head>` for both content routes.
 - `src/content/` — Experience and Projects entries.
-- `src/content-pages/about/` — About copy per locale.
+- `src/content-pages/about/`, `src/content-pages/approach/` — About and
+  Approach copy per locale.
 
 `AGENTS.md` (agent rules) and `docs/spec.md` (site specification) are the
 authoritative spec for this repo; `TASK.md` tracks the rebuild milestones.

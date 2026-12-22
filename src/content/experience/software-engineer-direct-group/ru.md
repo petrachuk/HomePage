@@ -1,6 +1,6 @@
 ---
 locale: ru
-title: 'C#/.NET разработчик'
+title: 'C#-разработчик'
 subtitle: null
 organization:
   name: 'Direct Group'
@@ -9,3 +9,5 @@ dateStart: '2012'
 dateEnd: '2014'
 tags: ['C#', 'PL/SQL', 'DevExpress', 'TFS']
 ---
+
+Разрабатывал внутренние информационные системы для розничной компании.

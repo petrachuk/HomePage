@@ -3,6 +3,7 @@ locale: en
 title: 'NetBridge'
 repoUrl: 'https://github.com/petrachuk/NetBridge'
 tags: ['C#', '.NET', 'MassTransit']
+order: 3
 ---
 
-A lightweight framework for rapid microservice development with built-in support for CQRS and event-driven architecture. It handles message brokers, logging, and flexible handler registration—ideal for scalable, distributed systems.
+A .NET library for building microservices with CQRS and event-driven architecture. You write the command and query handlers; NetBridge takes care of queues, logging and routing.

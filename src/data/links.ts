@@ -25,5 +25,8 @@ export const social = [
   },
 ] as const;
 
+// Not part of `social`: Seo.astro publishes `social` as JSON-LD `sameAs`.
+export const contactEmail = 'alex@petrachuk.com';
+
 export const resumeUrl = 'https://hh.ru/resume/d9aa2ebdff00f176270039ed1f586f66723135';
 export const projectsCatalogUrl = 'https://petrachuk.dev/';

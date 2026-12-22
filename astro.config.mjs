@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
 import { localePaths, absoluteUrl } from './src/i18n/routes.ts';
+import { profileDates } from './src/data/seo.ts';
 
 export default defineConfig({
   output: 'static',
@@ -19,11 +20,13 @@ export default defineConfig({
      * `serialize` attaches the same three reciprocal alternates to both
      * entries, matching what Seo.astro emits in the page head. Both read
      * src/i18n/routes.ts, so the sitemap cannot drift from the pages.
+     * `lastmod` is the same date as `dateModified` in the JSON-LD.
      */
     sitemap({
       filter: (page) => page !== absoluteUrl('/'),
       serialize: (item) => ({
         ...item,
+        lastmod: profileDates.modified,
         links: [
           { lang: 'en', url: absoluteUrl(localePaths.en) },
           { lang: 'ru', url: absoluteUrl(localePaths.ru) },

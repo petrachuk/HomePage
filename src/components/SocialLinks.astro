@@ -1,12 +1,25 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { social } from '@/data/links';
+import { social, contactEmail } from '@/data/links';
+import { useTranslations, type Locale } from '@/i18n/ui';
 
 export interface Props {
+  locale: Locale;
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { locale, class: className } = Astro.props;
+const t = useTranslations(locale);
+
+const linkClasses =
+  'text-text-secondary transition-colors duration-200 ease-out-quart hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2';
+
+/*
+ * The email link is written as raw HTML with character references: an Astro
+ * attribute expression would escape the `&` of each reference.
+ */
+const encode = (text: string) => Array.from(text, (char) => `&#${char.codePointAt(0)};`).join('');
+const emailLinkOpen = `<a href="${encode(`mailto:${contactEmail}`)}" class="${linkClasses}" aria-label="${t.contact.emailLabel}">`;
 ---
 
 <ul class={`m-0 list-none p-0 ${className ?? ''}`}>
@@ -18,11 +31,16 @@ const { class: className } = Astro.props;
           target="_blank"
           rel="noopener"
           aria-label={item.label}
-          class="text-text-secondary transition-colors duration-200 ease-out-quart hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+          class={linkClasses}
         >
           <Icon name={item.icon} class="h-5 w-5" aria-hidden="true" />
         </a>
       </li>
     ))
   }
+  <li>
+    <Fragment set:html={emailLinkOpen} />
+    <Icon name="lucide:mail" class="h-5 w-5" aria-hidden="true" />
+    <Fragment set:html="</a>" />
+  </li>
 </ul>

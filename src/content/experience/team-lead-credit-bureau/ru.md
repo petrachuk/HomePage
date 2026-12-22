@@ -1,13 +1,13 @@
 ---
 locale: ru
-title: 'Старший .NET разработчик / TeamLead'
-subtitle: null
+title: 'Team Lead'
+subtitle: 'Старший .NET-разработчик'
 organization:
-  name: 'КБ Русский Стандарт'
+  name: 'Кредитное бюро Русский Стандарт'
   url: 'https://bki-ci.ru/'
 dateStart: '2015'
 dateEnd: '2018'
-tags: ['C#', 'ASP.NET', 'Transact-SQL', 'PL/pgSQL']
+tags: ['C#', 'ASP.NET', 'T-SQL', 'PL/pgSQL']
 ---
 
-Руководство командой разработки и управление IT-проектами.
+Руководил командой разработки из 5 человек и вёл IT-проекты от начала до конца. Создавал веб-сервисы и личный кабинет для компаний.

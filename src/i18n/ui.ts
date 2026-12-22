@@ -1,22 +1,18 @@
 export const ui = {
   en: {
     // Written for English search intent, not translated from the RU copy.
-    // Every claim traces to migrated content: "backend developer",
-    // "high-load server applications" and "architecture, performance,
-    // scalability" are from about/en.md; "banking systems" from the
-    // Experience organizations. No job title — the EN About / EN Experience
-    // titles disagree in the source and that is unresolved.
+    // "AI Engineer" is a specialization, not the title of a job.
     meta: {
-      title: 'Alexei Petrachuk — Backend Developer',
+      title: 'Alexei Petrachuk — AI Engineer, .NET Developer, Team Lead',
       description:
-        'Backend developer building high-load server applications for banking systems: architecture, performance, scalability. Experience, projects, contacts.',
+        'AI Engineer with 20+ years in software development: AI agents, LLMs, machine learning, C#/.NET, banking systems, team leadership. Projects and experience.',
       ogImageAlt: 'Alexei Petrachuk',
     },
     sidebar: {
       name: 'Alexei Petrachuk',
-      role: 'Backend Developer',
+      role: 'AI Engineer',
       pitch:
-        'Software engineer specializing in the development and design of server-side applications',
+        'I build software with AI agents and apply LLMs and machine learning. 20+ years in development: C#/.NET, banking systems, and leading teams of up to seven.',
       langSwitchLabel: 'Switch to Russian',
     },
     // `label` names the <nav> landmark itself and is never rendered visually.
@@ -25,9 +21,12 @@ export const ui = {
     nav: {
       label: 'Section navigation',
       about: 'About',
-      experience: 'Experience',
+      approach: 'Approach',
       projects: 'Projects',
+      experience: 'Experience',
     },
+    approach: { heading: 'How I work with AI' },
+    contact: { emailLabel: 'Email' },
     about: { photoAlt: 'Alexei Petrachuk outdoors in winter' },
     experience: { present: 'Present', viewFullResume: 'View Full Résumé' },
     projects: { seeAll: 'See all projects', seeAllSuffix: 'petrachuk.dev' },
@@ -35,24 +34,27 @@ export const ui = {
   ru: {
     // Written for Russian search intent, not translated from the EN copy.
     meta: {
-      title: 'Алексей Петрачук — backend-разработчик',
+      title: 'Алексей Петрачук — AI Engineer, .NET-разработчик, Team Lead',
       description:
-        'Backend-разработчик высоконагруженных серверных приложений для банковских систем. Архитектура, производительность, масштабируемость. Опыт и контакты.',
+        'AI Engineer, больше 20 лет в разработке: AI-агенты, LLM, машинное обучение, C#/.NET, банковские системы, руководство командами. Проекты, опыт и контакты.',
       ogImageAlt: 'Алексей Петрачук',
     },
     sidebar: {
       name: 'Алексей Петрачук',
-      role: 'Backend Developer',
+      role: 'AI Engineer',
       pitch:
-        'Инженер-программист, специализирующийся на создании и проектировании серверных приложений',
+        'Разрабатываю ПО вместе с AI-агентами, применяю LLM и машинное обучение. Больше 20 лет в разработке: C#/.NET, банковские системы, руководство командами до 7 человек.',
       langSwitchLabel: 'Переключиться на английский',
     },
     nav: {
       label: 'Навигация по разделам',
       about: 'Обо мне',
-      experience: 'Опыт',
+      approach: 'Подход',
       projects: 'Проекты',
+      experience: 'Опыт',
     },
+    approach: { heading: 'Как я работаю с AI' },
+    contact: { emailLabel: 'Написать на email' },
     about: { photoAlt: 'Алексей Петрачук на зимней прогулке' },
     experience: {
       present: 'по наст. время',

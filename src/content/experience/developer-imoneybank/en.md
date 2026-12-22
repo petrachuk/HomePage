@@ -7,5 +7,7 @@ organization:
   url: 'https://cbr.ru/finorg/foinfo/?ogrn=1020400000081'
 dateStart: '2011'
 dateEnd: '2012'
-tags: ['Transact-SQL', 'SQL Server', 'Diasoft 5NT', 'Jira']
+tags: ['T-SQL', 'SQL Server', 'Diasoft 5NT']
 ---
+
+Developed banking information systems.

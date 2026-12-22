@@ -8,9 +8,8 @@ const experience = defineCollection({
     // validate-content.mjs asserts en.md -> 'en', ru.md -> 'ru'.
     locale: z.enum(['en', 'ru']),
     title: z.string(),
-    // e.g. "Senior Backend Developer" under "Team Lead". Present for some
-    // roles/locales in the source and not others — preserved as-is rather
-    // than forced symmetric across locales.
+    // e.g. "Senior .NET Developer" under "Team Lead". Null for the roles that
+    // have no second line.
     subtitle: z.string().nullable(),
     organization: z.object({
       // Locale-specific display name, exactly as it appears in the source
@@ -29,12 +28,20 @@ const experience = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ pattern: '*/*.md', base: 'src/content/projects' }),
-  schema: z.object({
-    locale: z.enum(['en', 'ru']),
-    title: z.string(),
-    repoUrl: z.string().url(),
-    tags: z.array(z.string()),
-  }),
+  schema: z
+    .object({
+      locale: z.enum(['en', 'ru']),
+      title: z.string(),
+      // A project has a repository link, a product site link, or no link.
+      repoUrl: z.string().url().optional(),
+      siteUrl: z.string().url().optional(),
+      tags: z.array(z.string()),
+      // Position on the page.
+      order: z.number().int().min(1).max(3),
+    })
+    .refine((data) => !(data.repoUrl && data.siteUrl), {
+      message: 'Set at most one of repoUrl and siteUrl',
+    }),
 });
 
 export const collections = { experience, projects };

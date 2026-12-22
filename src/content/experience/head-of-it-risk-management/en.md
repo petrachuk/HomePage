@@ -1,13 +1,13 @@
 ---
 locale: en
-title: 'Head of IT in Risk Management Department'
+title: 'Deputy Head of Data Integration'
 subtitle: null
 organization:
   name: 'Russian Standard Bank'
   url: 'https://www.rsb.ru/'
 dateStart: '2022'
 dateEnd: null
-tags: ['C#', '.NET', '.NET Framework', 'Transact-SQL', 'ASP.NET MVC', 'WebAPI', 'XSLT', 'ADO.NET', 'Entity Framework', 'git']
+tags: ['C#', '.NET', 'ASP.NET', 'Web API', 'T-SQL', 'SQL Server', 'Entity Framework']
 ---
 
-Leading a team of developers and ensuring seamless operation of critical services. I design integration solutions for risk assessment systems and the internal credit scoring portal, including integrations with credit bureaus and other external data sources. I also support the bank's credit pipeline, focusing on its interaction with credit bureaus.
+I lead a team of seven. We build integrations with external data sources for risk assessment and support the services behind the bank's lending. We are moving older systems to .NET 8 step by step, without disrupting the business.
