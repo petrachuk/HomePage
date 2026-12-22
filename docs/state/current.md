@@ -7,7 +7,7 @@ Updated: 2026-12-22
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
-- 2026-12-23, owner request, not pushed, not delivered: the JSON-LD is extended to a graph (`WebSite`, `ProfilePage`, `Person` with the current job, two projects). Details: `docs/spec.md`, SEO.
+- 2026-12-23, owner request, delivered, not pushed: the JSON-LD is extended to a graph (`WebSite`, `ProfilePage`, `Person` with the current job, two projects). Google Rich Results Test on the live `/en/` and `/ru/`: 1 profile page, no errors. Details: `docs/spec.md`, SEO.
 - 2026-12-22, owner decision: the local history of `main` is rewritten, so the commit hashes changed. `origin/main` still has the earlier history. Do not merge or pull `origin/main` into `main`. A force-push needs a separate decision of the owner.
 - 2026-12-22, owner decision: details of the server are removed from the documents of this repository.
 - 2026-12-22, delivered on 2026-12-22, not pushed: the positioning changes to "AI Engineer" (`docs/spec.md`, "Positioning and public information"). New copy in EN and RU; a new section Approach; section order About, Approach, Projects, Experience; three projects (AuthCore removed); project cards without a link or with a product site link; an email link; a new footer sentence; new titles, descriptions, and `knowsAbout`; sitemap `lastmod`. `AGENTS.md` and `docs/spec.md` follow the new positioning.
@@ -24,8 +24,8 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
-1. The owner decides about the force-push of the rewritten history. Then delivery.
-2. The owner delivers the build with the extended JSON-LD. Then check it on the live site in Google Rich Results Test.
+1. The owner decides about the force-push of the rewritten history. 
+2. The owner submits `https://petrachuk.com/sitemap-index.xml` in Google Search Console and Yandex Webmaster.
 3. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
 ## Open questions
