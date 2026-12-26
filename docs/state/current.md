@@ -7,7 +7,7 @@ Updated: 2026-12-26
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
-- 2026-12-26, not delivered: the Sipora project card says 20 versions (EN and RU), after the release of app version 1.12.0.
+- 2026-12-26, delivered on 2026-12-26: the Sipora project card says 20 versions (EN and RU), after the release of app version 1.12.0.
 - 2026-12-24, delivered (the live pages checked on 2026-12-26): the Sipora project card says 19 versions (EN and RU), after the release of app version 1.11.0.
 - 2026-12-23, owner request, delivered: the JSON-LD is extended to a graph (`WebSite`, `ProfilePage`, `Person` with the current job, two projects). Google Rich Results Test on the live `/en/` and `/ru/`: 1 profile page, no errors. Details: `docs/spec.md`, SEO.
 - 2026-12-23, owner decision: the history of `main` is rewritten and force-pushed, so the commit hashes changed. A clone made before this date must be cloned again, not pulled.
@@ -26,7 +26,6 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
-0. The owner delivers `dist/` to the server: the live pages still say 19 versions of Sipora.
 1. The owner submits `https://petrachuk.com/sitemap-index.xml` in Google Search Console and Yandex Webmaster.
 2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
