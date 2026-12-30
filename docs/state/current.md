@@ -1,12 +1,13 @@
 # Current state
 
-Based on commit: 98f6f2c
+Based on commit: b2119e9
 Updated: 2026-12-30
 
 ## Stage
 The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`). Agent files are brought to agent-standard 1.0 and writing kit 1.5; committed on 2026-12-19 at the owner's request.
 
 ## Done
+- 2026-12-30, owner request, not delivered: the highlight states of the project cards and the experience rows. A mouse click no longer leaves a card highlighted, neighbouring highlights no longer overlap (`gap-10`), and a project card without a link has the hover highlight too. Rule: `../DESIGN-SYSTEM.md` §4, "Card highlight states". Checked in headless Chrome on `/en/` and `/ru/` at 1280 and 375 px. Not tested: Firefox, Safari, and the return to the page with the keyboard.
 - 2026-12-30, delivered on 2026-12-30 (all files of `dist/` except the root `index.html` are equal on the live site; the server answers `/` with a redirect): the Sipora project card says 21 versions (EN and RU), after the release of app version 1.13.0.
 - 2026-12-26, delivered on 2026-12-26: the Sipora project card says 20 versions (EN and RU), after the release of app version 1.12.0.
 - 2026-12-24, delivered (the live pages checked on 2026-12-26): the Sipora project card says 19 versions (EN and RU), after the release of app version 1.11.0.
@@ -27,6 +28,7 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 - —
 
 ## Next step
+0. The owner delivers `dist/` to the server: the live pages have the old highlight states of the cards.
 1. The owner submits `https://petrachuk.com/sitemap-index.xml` in Google Search Console and Yandex Webmaster.
 2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
