@@ -16,7 +16,7 @@ const Content = hasBody ? (await render(entry)).Content : undefined;
 ---
 
 <li
-  class="relative rounded-lg border border-transparent p-4 -m-4 transition-colors duration-200 ease-out-quart hover:border-border hover:bg-bg-elevated focus-within:border-border focus-within:bg-bg-elevated focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 focus-within:ring-offset-bg"
+  class="relative rounded-lg border border-transparent p-4 -m-4 transition-colors duration-200 ease-out-quart hover:border-border hover:bg-bg-elevated has-[a:focus-visible]:border-border has-[a:focus-visible]:bg-bg-elevated has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-accent"
 >
   <p class="font-mono text-xs uppercase tracking-wide text-text-secondary">
     {dateStart}–{dateEnd ?? presentLabel}
@@ -26,7 +26,7 @@ const Content = hasBody ? (await render(entry)).Content : undefined;
       href={organization.url}
       target="_blank"
       rel="noopener"
-      class="static before:absolute before:inset-0 before:content-[''] hover:text-accent focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+      class="static before:absolute before:inset-0 before:content-[''] hover:text-accent focus-visible:text-accent focus-visible:outline-hidden"
       >{title} · {organization.name}</a
     >
     <Icon

@@ -20,7 +20,7 @@ const entries = (await getCollection('experience'))
 
 <section id="experience" class="py-16">
   <SectionHeading number="04" heading={t.nav.experience} />
-  <ol class="mt-8 flex flex-col gap-6">
+  <ol class="mt-8 flex flex-col gap-10">
     {entries.map((entry) => <ExperienceRow entry={entry} presentLabel={t.experience.present} />)}
   </ol>
   <p class="mt-8">

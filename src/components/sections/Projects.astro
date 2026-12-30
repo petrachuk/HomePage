@@ -20,7 +20,7 @@ const entries = (await getCollection('projects'))
 
 <section id="projects" class="py-16">
   <SectionHeading number="03" heading={t.nav.projects} />
-  <ul class="mt-8 flex flex-col gap-6">
+  <ul class="mt-8 flex flex-col gap-10">
     {entries.map((entry) => <ProjectCard entry={entry} />)}
   </ul>
   <p class="mt-8">
