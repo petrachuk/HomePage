@@ -1,6 +1,6 @@
 # Current state
 
-Based on commit: 65fd5b5
+Based on commit: 612d9c3
 Updated: 2026-12-30
 
 ## Stage
@@ -32,6 +32,8 @@ The site is live since 2026-09-03 (rebuild milestones 1–6 are done, `TASK.md`)
 2. Run the smoke-test in one agent that is not from Anthropic. In Claude Code, repeat checks 2 and 3.
 
 ## Open questions
+- In `ExperienceRow.astro`, the arrow icon can wrap alone onto a new line after a long title (seen on `/ru/` at 1280 px, 2026-12-30). Recommended: keep the icon with the last word of the title.
+- `npm run format` changes unrelated lines: Prettier rewrote quotes and line breaks in the four card components (2026-12-30). Do not run it in a content or style task until the owner decides about the format.
 - Open owner decisions and deferred defects are in `TASK.md`, section "Open questions for the owner".
 - Defect D3 is resolved (2026-12-20): Tailwind scans only `src/`; the CSS bundle is 17019 bytes (was 18434). See `TASK.md`.
 
